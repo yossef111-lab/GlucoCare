@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0284c7" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>GlucoCare | جلوكوكير</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0284c7;
+      --accent: #7c3aed;
+      --ok: #0d9488;
+      --warn: #d97706;
+      --high: #dc2626;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #0369a1, #6d28d9);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 3px; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, select, input {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    .btn-lang { background: #fff; color: #0f172a; border: none; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-ai { background: var(--accent); color: #fff; border: none; }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; display: grid; gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; background: #fff; color: var(--text); }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); }
+    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
+    .bar { width: 100%; border-radius: 6px 6px 0 0; min-height: 8px; }
+    .bar-lbl { font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .ai-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .ai-box p { margin-bottom: 8px; font-size: 14px; }
+    .disclaimer { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: start; }
+    th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .ok { background: #ccfbf1; color: #0f766e; }
+    .warn { background: #fef3c7; color: #b45309; }
+    .high { background: #fee2e2; color: #b91c1c; }
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icon.svg" alt="GlucoCare Logo" />
+      <div>
+        <h1 id="t-title" style="font-size:20px;">GlucoCare — جلوكوكير</h1>
+        <small id="t-sub" style="opacity:0.9;">متابعة السكر الذكية — بيانات تجريبية (Sample Data)</small>
+      </div>
+    </div>
+    <div class="controls">
+      <span class="badge" id="t-sample">Sample Demo Data</span>
+      <button class="btn-lang" id="langBtn" onclick="toggleLang()">English</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Screen 1 & 2: Log Reading + Habits -->
+      <section class="card">
+        <h2 id="t-log-title">تسجيل قراءة وعادات اليوم</h2>
+        <form id="readingForm" onsubmit="addReading(event)">
+          <div class="form-grid">
+            <div>
+              <label id="l-glucose" for="glucoseVal">قراءة السكر (mg/dL)</label>
+              <input type="number" id="glucoseVal" min="40" max="450" required placeholder="125" />
+            </div>
+            <div>
+              <label id="l-context" for="contextVal">التوقيت / الحالة</label>
+              <select id="contextVal">
+                <option value="Fasting">صائم (Fasting)</option>
+                <option value="After Breakfast">بعد الفطار</option>
+                <option value="After Lunch">بعد الغداء</option>
+                <option value="After Dinner">بعد العشاء</option>
+              </select>
+            </div>
+            <div>
+              <label id="l-meal" for="mealVal">الوجبة / الحركة / الدواء</label>
+              <input type="text" id="mealVal" required placeholder="أرز + دجاج / مشي 20 د" />
+            </div>
+            <div>
+              <label id="l-time" for="timeVal">التاريخ والوقت</label>
+              <input type="datetime-local" id="timeVal" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary" id="t-add-btn">إضافة القراءة للسجل</button>
+        </form>
+      </section>
+
+      <!-- Screen 3: AI Pattern Summary -->
+      <section class="card">
+        <h2>
+          <span id="t-ai-title">تحليل الذكاء الاصطناعي للأنماط (AI)</span>
+          <button class="btn-ai" onclick="runAISummary()" id="t-ai-btn">تحديث الملخص</button>
+        </h2>
+        <div class="ai-box" id="aiOutput"></div>
+      </section>
+    </div>
+
+    <!-- Web Dashboard & Trend Chart -->
+    <section class="card">
+      <h2 id="t-dash-title">لوحة المتابعة والمؤشرات (Web Dashboard — Sample Data)</h2>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="val" id="kpiAvg">--</div>
+          <div class="lbl" id="t-kpi-avg">متوسط القراءات (mg/dL)</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiCount">0</div>
+          <div class="lbl" id="t-kpi-count">عدد القراءات المسجلة</div>
+        </div>
+        <div class="kpi">
+          <div class="val" id="kpiHigh">0</div>
+          <div class="lbl" id="t-kpi-high">قراءات مرتفعة (&gt;180)</div>
+        </div>
+      </div>
+      <div class="bars" id="chartBars"></div>
+    </section>
+
+    <!-- Daily Log Table -->
+    <section class="card">
+      <h2 id="t-hist-title">سجل القراءات والوجبات (Sample Log)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th id="th-time">الوقت</th>
+              <th id="th-ctx">التوقيت</th>
+              <th id="th-val">القيمة</th>
+              <th id="th-habit">الوجبة / الحركة / الدواء</th>
+              <th id="th-status">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note" id="t-footer">
+      مشروع تدريبي جامعي (Sample Data فقط) — لا يمثل استشارة طبية أو تحديد جرعات دوائية.
+    </p>
+  </main>
+
+  <script>
+    let lang = 'ar';
+    const sampleData = [
+      { time: '2026-12-05T08:00', ctx: 'Fasting', val: 104, habit: 'فطار خفيف + دواء صباحي' },
+      { time: '2026-12-05T21:30', ctx: 'After Dinner', val: 192, habit: 'عشاء غني بالكربوهيدرات' },
+      { time: '2026-12-06T08:15', ctx: 'Fasting', val: 110, habit: 'صائم + ماء' },
+      { time: '2026-12-06T21:45', ctx: 'After Dinner', val: 186, habit: 'عشاء متأخر بدون مشي' },
+      { time: '2026-12-07T15:00', ctx: 'After Lunch', val: 142, habit: 'غداء متوازن + مشي 25 دقيقة' },
+      { time: '2026-12-08T21:20', ctx: 'After Dinner', val: 189, habit: 'عشاء ثقيل' },
+      { time: '2026-12-09T08:10', ctx: 'Fasting', val: 99, habit: 'صائم + متابعة منتظمة' }
+    ];
+
+    let records = JSON.parse(localStorage.getItem('glucocare_records') || 'null') || sampleData;
+
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        title: 'GlucoCare — جلوكوكير',
+        sub: 'متابعة السكر الذكية — بيانات تجريبية (Sample Data)',
+        sample: 'Sample Demo Data',
+        langBtn: 'English',
+        logTitle: 'تسجيل قراءة وعادات اليوم',
+        lGlucose: 'قراءة السكر (mg/dL)',
+        lContext: 'التوقيت / الحالة',
+        lMeal: 'الوجبة / الحركة / الدواء',
+        lTime: 'التاريخ والوقت',
+        addBtn: 'إضافة القراءة للسجل',
+        aiTitle: 'تحليل الذكاء الاصطناعي للأنماط (AI)',
+        aiBtn: 'تحديث الملخص',
+        dashTitle: 'لوحة المتابعة والمؤشرات (Web Dashboard — Sample Data)',
+        kpiAvg: 'متوسط القراءات (mg/dL)',
+        kpiCount: 'عدد القراءات المسجلة',
+        kpiHigh: 'قراءات مرتفعة (>180)',
+        histTitle: 'سجل القراءات والوجبات (Sample Log)',
+        thTime: 'الوقت', thCtx: 'التوقيت', thVal: 'القيمة', thHabit: 'الوجبة / الحركة / الدواء', thStatus: 'الحالة',
+        footer: 'مشروع تدريبي جامعي (Sample Data فقط) — لا يمثل استشارة طبية أو تحديد جرعات دوائية.',
+        ok: 'مستقر', warn: 'متوسط', high: 'مرتفع',
+        aiPrefix: 'المدخلات: سجل القراءات والوجبات/الحركة التجريبية. المخرجات (ملخص الأنماط):',
+        dinnerNote: (n) => `لوحظ ارتفاع القراءات بعد العشاء في ${n} قراءات ضمن البيانات التجريبية.`,
+        avgNote: (avg) => `المتوسط العام للبيانات المسجلة هو ${avg} mg/dL.`,
+        safeTip: 'نصيحة عامة: استمر في تسجيل أوقات الوجبات والنشاط البدني، وراجع الطبيب المختص لأي قرار علاجي أو تعديل دوائي.'
+      },
+      en: {
+        dir: 'ltr',
+        title: 'GlucoCare — Smart Diabetes Tracker',
+        sub: 'Smart Diabetes Log & Dashboard — Sample Data Only',
+        sample: 'Sample Demo Data',
+        langBtn: 'العربية',
+        logTitle: 'Log Glucose & Daily Habits',
+        lGlucose: 'Glucose Reading (mg/dL)',
+        lContext: 'Timing / Context',
+        lMeal: 'Meal / Activity / Med Note',
+        lTime: 'Date & Time',
+        addBtn: 'Save Reading',
+        aiTitle: 'AI Pattern Summary',
+        aiBtn: 'Refresh Summary',
+        dashTitle: 'Web Dashboard & Trends (Sample Data)',
+        kpiAvg: 'Average Glucose (mg/dL)',
+        kpiCount: 'Total Logged Readings',
+        kpiHigh: 'High Readings (>180)',
+        histTitle: 'Glucose & Habit Log (Sample Log)',
+        thTime: 'Time', thCtx: 'Context', thVal: 'Value', thHabit: 'Meal / Activity / Med', thStatus: 'Status',
+        footer: 'Academic prototype using Sample Data only — not medical advice or dosing guidance.',
+        ok: 'Normal', warn: 'Moderate', high: 'High',
+        aiPrefix: 'Input: Logged sample readings, meals, and activity. Output (Pattern Summary):',
+        dinnerNote: (n) => `Higher readings appeared after dinner in ${n} logged sample entries.`,
+        avgNote: (avg) => `Overall average across logged sample entries is ${avg} mg/dL.`,
+        safeTip: 'General tip: Keep logging meals and movement consistently, and consult a healthcare professional for medical or medication decisions.'
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      const d = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('t-title').textContent = d.title;
+      document.getElementById('t-sub').textContent = d.sub;
+      document.getElementById('t-sample').textContent = d.sample;
+      document.getElementById('langBtn').textContent = d.langBtn;
+      document.getElementById('t-log-title').textContent = d.logTitle;
+      document.getElementById('l-glucose').textContent = d.lGlucose;
+      document.getElementById('l-context').textContent = d.lContext;
+      document.getElementById('l-meal').textContent = d.lMeal;
+      document.getElementById('l-time').textContent = d.lTime;
+      document.getElementById('t-add-btn').textContent = d.addBtn;
+      document.getElementById('t-ai-title').textContent = d.aiTitle;
+      document.getElementById('t-ai-btn').textContent = d.aiBtn;
+      document.getElementById('t-dash-title').textContent = d.dashTitle;
+      document.getElementById('t-kpi-avg').textContent = d.kpiAvg;
+      document.getElementById('t-kpi-count').textContent = d.kpiCount;
+      document.getElementById('t-kpi-high').textContent = d.kpiHigh;
+      document.getElementById('t-hist-title').textContent = d.histTitle;
+      document.getElementById('th-time').textContent = d.thTime;
+      document.getElementById('th-ctx').textContent = d.thCtx;
+      document.getElementById('th-val').textContent = d.thVal;
+      document.getElementById('th-habit').textContent = d.thHabit;
+      document.getElementById('th-status').textContent = d.thStatus;
+      document.getElementById('t-footer').textContent = d.footer;
+      renderAll();
+    }
+
+    function statusInfo(val) {
+      const d = i18n[lang];
+      if (val > 180) return { cls: 'high', label: d.high, color: '#dc2626' };
+      if (val >= 140) return { cls: 'warn', label: d.warn, color: '#d97706' };
+      return { cls: 'ok', label: d.ok, color: '#0d9488' };
+    }
+
+    function addReading(e) {
+      e.preventDefault();
+      const val = Number(document.getElementById('glucoseVal').value);
+      const ctx = document.getElementById('contextVal').value;
+      const habit = document.getElementById('mealVal').value.trim();
+      const time = document.getElementById('timeVal').value;
+      if (!val || !habit || !time) return;
+      records.unshift({ time, ctx, val, habit });
+      localStorage.setItem('glucocare_records', JSON.stringify(records));
+      e.target.reset();
+      setDefaultTime();
+      renderAll();
+    }
+
+    function runAISummary() {
+      const d = i18n[lang];
+      const box = document.getElementById('aiOutput');
+      if (!records.length) {
+        box.innerHTML = `<p>No sample readings yet.</p>`;
+        return;
+      }
+      const avg = Math.round(records.reduce((s, r) => s + r.val, 0) / records.length);
+      const afterDinnerHigh = records.filter(r => r.ctx === 'After Dinner' && r.val > 180).length;
+      box.innerHTML = `
+        <p><strong>${d.aiPrefix}</strong></p>
+        <p>• ${d.avgNote(avg)}</p>
+        <p>• ${d.dinnerNote(afterDinnerHigh)}</p>
+        <div class="disclaimer">${d.safeTip}</div>
+      `;
+    }
+
+    function renderAll() {
+      const d = i18n[lang];
+      const avg = records.length ? Math.round(records.reduce((s, r) => s + r.val, 0) / records.length) : 0;
+      const highCount = records.filter(r => r.val > 180).length;
+
+      document.getElementById('kpiAvg').textContent = avg || '--';
+      document.getElementById('kpiCount').textContent = records.length;
+      document.getElementById('kpiHigh').textContent = highCount;
+
+      const barsEl = document.getElementById('chartBars');
+      barsEl.innerHTML = '';
+      const slice = records.slice(0, 8).reverse();
+      slice.forEach(r => {
+        const st = statusInfo(r.val);
+        const pct = Math.min(100, Math.max(12, Math.round((r.val / 260) * 100)));
+        const wrap = document.createElement('div');
+        wrap.className = 'bar-wrap';
+        wrap.innerHTML = `
+          <span style="font-size:11px;font-weight:700;">${r.val}</span>
+          <div class="bar" style="height:${pct}%;background:${st.color};"></div>
+          <span class="bar-lbl">${r.time.replace('T', ' ').slice(5)}</span>
+        `;
+        barsEl.appendChild(wrap);
+      });
+
+      const tbody = document.getElementById('logBody');
+      tbody.innerHTML = '';
+      records.forEach(r => {
+        const st = statusInfo(r.val);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.time.replace('T', ' ')}</td>
+          <td>${r.ctx}</td>
+          <td><strong>${r.val}</strong> mg/dL</td>
+          <td>${r.habit}</td>
+          <td><span class="pill ${st.cls}">${st.label}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      runAISummary();
+    }
+
+    function setDefaultTime() {
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById('timeVal').value = now.toISOString().slice(0, 16);
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+
+    setDefaultTime();
+    renderAll();
+  </script>
+</body>
+</html>
