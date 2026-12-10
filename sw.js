@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glucocare-v1';
+const CACHE_NAME = 'glucocare-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -6,299 +6,706 @@
   <meta name="theme-color" content="#0284c7" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <title>GlucoCare | جلوكوكير</title>
+  <title>GlucoCare | جلوكوكير — Smart Diabetes System</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
       --primary: #0284c7;
+      --primary-dark: #0369a1;
       --accent: #7c3aed;
       --ok: #0d9488;
       --warn: #d97706;
       --high: #dc2626;
       --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 40px; }
-    header {
-      background: linear-gradient(135deg, #0369a1, #6d28d9);
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Top Bar */
+    .topbar {
+      background: linear-gradient(135deg, #0369a1 0%, #4f46e5 55%, #7c3aed 100%);
       color: #fff;
-      padding: 18px 20px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(3, 105, 161, 0.22);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 42px; height: 42px; border-radius: 10px; background: #fff; padding: 3px; }
-    .badge {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 4px 10px;
+    .brand img { width: 42px; height: 42px; border-radius: 12px; background: #fff; padding: 3px; }
+    .brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 12px; opacity: 0.9; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    button, select, input {
+    button { cursor: pointer; font-weight: 600; border-radius: 10px; border: none; transition: 0.18s; font-size: 14px; }
+    .btn-white { background: #fff; color: #0f172a; padding: 7px 13px; }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-outline-light { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 7px 12px; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 16px; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; padding: 10px 16px; }
+    .btn-accent:hover { filter: brightness(0.93); }
+    .btn-soft { background: #e0f2fe; color: #0369a1; padding: 8px 12px; font-size: 13px; }
+    .btn-danger-soft { background: #fee2e2; color: #b91c1c; padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+    /* Container */
+    .wrapper { max-width: 1180px; width: 100%; margin: 20px auto; padding: 0 16px 40px; flex: 1; }
+
+    /* Auth Screen */
+    .auth-wrap { max-width: 520px; margin: 24px auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--surface-2); padding: 6px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .role-btn { padding: 10px; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; }
+    .role-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 9px 12px;
+      background: #fff;
+      color: var(--text);
       font-size: 14px;
     }
-    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
-    .btn-lang { background: #fff; color: #0f172a; border: none; }
-    .btn-primary { background: var(--primary); color: #fff; border: none; }
-    .btn-primary:hover { filter: brightness(0.95); }
-    .btn-ai { background: var(--accent); color: #fff; border: none; }
-    .container { max-width: 1120px; margin: 20px auto; padding: 0 16px; display: grid; gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card);
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(2,132,199,0.25); border-color: var(--primary); }
+    .demo-box { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); display: grid; gap: 8px; }
+
+    /* App Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
     }
-    h2 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    input, select { width: 100%; background: #fff; color: var(--text); }
-    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
-    .kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); }
-    .kpi .lbl { font-size: 12px; color: var(--muted); }
-    .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 12px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--border); }
-    .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
-    .bar { width: 100%; border-radius: 6px 6px 0 0; min-height: 8px; }
-    .bar-lbl { font-size: 10px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .ai-box {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 10px;
+    .nav-tab {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
     }
-    .ai-box p { margin-bottom: 8px; font-size: 14px; }
-    .disclaimer { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: start; }
-    th { color: var(--muted); font-weight: 600; background: #f8fafc; }
-    .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .nav-tab.active { background: linear-gradient(135deg, #0284c7, #6d28d9); color: #fff; }
+
+    /* Grids & KPIs */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .kpi .num { font-size: 24px; font-weight: 800; color: var(--primary); }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Chart */
+    .chart-box { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding: 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; }
+    .bar-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 5px; }
+    .bar { width: 100%; max-width: 44px; border-radius: 8px 8px 0 0; min-height: 10px; transition: 0.3s; }
+    .bar-val { font-size: 11px; font-weight: 700; }
+    .bar-date { font-size: 10px; color: var(--muted); }
+
+    /* Pills & Alerts */
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .ok { background: #ccfbf1; color: #0f766e; }
     .warn { background: #fef3c7; color: #b45309; }
     .high { background: #fee2e2; color: #b91c1c; }
-    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+
+    .alert-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Reminder List */
+    .rem-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: var(--surface-2);
+    }
+
+    /* AI Chat */
+    .chat-window {
+      height: 300px;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.55; }
+    .msg.ai { background: #ede9fe; color: #1e1b4b; align-self: flex-start; border-bottom-right-radius: 4px; }
+    .msg.user { background: #0284c7; color: #fff; align-self: flex-end; border-bottom-left-radius: 4px; }
+    .quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chat-input-row { display: flex; gap: 8px; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: start; }
+    th { background: var(--surface-2); color: var(--muted); font-weight: 700; }
+
+    .hidden { display: none !important; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); padding: 16px; border-top: 1px solid var(--border); background: var(--surface); }
   </style>
 </head>
 <body>
-  <header>
+
+  <!-- Header -->
+  <header class="topbar">
     <div class="brand">
-      <img src="icon.svg" alt="GlucoCare Logo" />
+      <img src="icon.svg" alt="GlucoCare" />
       <div>
-        <h1 id="t-title" style="font-size:20px;">GlucoCare — جلوكوكير</h1>
-        <small id="t-sub" style="opacity:0.9;">متابعة السكر الذكية — بيانات تجريبية (Sample Data)</small>
+        <h1 id="hdrTitle">GlucoCare — جلوكوكير</h1>
+        <p id="hdrSub">نظام متابعة السكر الذكي | Sample Data Prototype</p>
       </div>
     </div>
-    <div class="controls">
-      <span class="badge" id="t-sample">Sample Demo Data</span>
-      <button class="btn-lang" id="langBtn" onclick="toggleLang()">English</button>
+    <div class="top-actions">
+      <span class="chip" id="userBadge">غير مسجل</span>
+      <button class="btn-outline-light hidden" id="switchPortalBtn" onclick="togglePortalMode()">تبديل للوحة الطبيب</button>
+      <button class="btn-outline-light hidden" id="logoutBtn" onclick="logout()">خروج</button>
+      <button class="btn-white" id="langBtn" onclick="toggleLang()">English</button>
     </div>
   </header>
 
-  <main class="container">
-    <div class="grid-2">
-      <!-- Screen 1 & 2: Log Reading + Habits -->
-      <section class="card">
-        <h2 id="t-log-title">تسجيل قراءة وعادات اليوم</h2>
-        <form id="readingForm" onsubmit="addReading(event)">
-          <div class="form-grid">
-            <div>
-              <label id="l-glucose" for="glucoseVal">قراءة السكر (mg/dL)</label>
-              <input type="number" id="glucoseVal" min="40" max="450" required placeholder="125" />
+  <main class="wrapper">
+
+    <!-- ==================== 1. AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+    <section id="authSection" class="auth-wrap">
+      <div class="card">
+        <h2 id="authHeading" style="margin-bottom:6px;">تسجيل الدخول أو إنشاء حساب</h2>
+        <p id="authDesc" style="color:var(--muted);font-size:13px;margin-bottom:14px;">
+          اختر نوع الحساب وأدخل البيانات (بيانات تجريبية Sample Data).
+        </p>
+
+        <div class="role-switch">
+          <button type="button" class="role-btn active" id="rolePatientBtn" onclick="selectRole('patient')">حساب مريض (Mobile App)</button>
+          <button type="button" class="role-btn" id="roleDoctorBtn" onclick="selectRole('doctor')">حساب طبيب (Web Dashboard)</button>
+        </div>
+
+        <form onsubmit="handleAuth(event)">
+          <div class="field">
+            <label id="lblName" for="inpName">الاسم بالكامل</label>
+            <input type="text" id="inpName" required placeholder="مريم إبراهيم" />
+          </div>
+          <div class="field">
+            <label id="lblEmail" for="inpEmail">البريد الإلكتروني (Email)</label>
+            <input type="email" id="inpEmail" required placeholder="mariam.demo@glucocare.edu" />
+          </div>
+          <div class="field">
+            <label id="lblPhone" for="inpPhone">رقم الهاتف (Phone Number)</label>
+            <input type="tel" id="inpPhone" required placeholder="01012345678" />
+          </div>
+          <div class="field">
+            <label id="lblPass" for="inpPass">كلمة المرور (Password)</label>
+            <input type="password" id="inpPass" required value="123456" />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;" id="btnAuthSubmit">دخول للتطبيق</button>
+        </form>
+
+        <div class="demo-box">
+          <small style="color:var(--muted);text-align:center;" id="demoHint">أو ادخل مباشرة بحساب تجريبي جاهز للعرض:</small>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn-soft" onclick="quickDemo('patient')" id="btnDemoPatient">دخول سريع كمريض (Sample)</button>
+            <button type="button" class="btn-soft" onclick="quickDemo('doctor')" id="btnDemoDoctor">دخول سريع كطبيب (Sample)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PATIENT MOBILE APP VIEW ==================== -->
+    <section id="patientPortal" class="hidden">
+      <div id="doctorNoteBanner" class="alert-banner hidden">
+        <span id="doctorNoteText"></span>
+        <button class="btn-soft" onclick="dismissDoctorNote()">تم</button>
+      </div>
+
+      <!-- Mobile App Bottom/Top Navigation (4 Connected Screens) -->
+      <nav class="nav-bar">
+        <button class="nav-tab active" id="tab-log" onclick="showPatientScreen('log')">1. تسجيل القراءة</button>
+        <button class="nav-tab" id="tab-history" onclick="showPatientScreen('history')">2. السجل اليومي</button>
+        <button class="nav-tab" id="tab-reminders" onclick="showPatientScreen('reminders')">3. التذكيرات</button>
+        <button class="nav-tab" id="tab-ai" onclick="showPatientScreen('ai')">4. مساعد AI الذكي</button>
+      </nav>
+
+      <!-- Screen 1: Log Glucose + Meals + Exercise + Meds -->
+      <div id="screen-log" class="grid-2">
+        <div class="card">
+          <h2 id="s1Title" style="margin-bottom:12px;">تسجيل قراءة سكر وعادات اليوم</h2>
+          <form onsubmit="addReading(event)">
+            <div class="field">
+              <label id="s1Gluc">قراءة السكر (mg/dL)</label>
+              <input type="number" id="rVal" min="40" max="450" required placeholder="135" />
             </div>
-            <div>
-              <label id="l-context" for="contextVal">التوقيت / الحالة</label>
-              <select id="contextVal">
+            <div class="field">
+              <label id="s1Ctx">توقيت القياس</label>
+              <select id="rCtx">
                 <option value="Fasting">صائم (Fasting)</option>
-                <option value="After Breakfast">بعد الفطار</option>
-                <option value="After Lunch">بعد الغداء</option>
-                <option value="After Dinner">بعد العشاء</option>
+                <option value="After Breakfast">بعد الفطار (After Breakfast)</option>
+                <option value="After Lunch">بعد الغداء (After Lunch)</option>
+                <option value="After Dinner">بعد العشاء (After Dinner)</option>
               </select>
             </div>
-            <div>
-              <label id="l-meal" for="mealVal">الوجبة / الحركة / الدواء</label>
-              <input type="text" id="mealVal" required placeholder="أرز + دجاج / مشي 20 د" />
+            <div class="field">
+              <label id="s1Meal">الوجبة (Meals)</label>
+              <input type="text" id="rMeal" required placeholder="مثال: نصف رغيف + جبنة قريش" />
             </div>
-            <div>
-              <label id="l-time" for="timeVal">التاريخ والوقت</label>
-              <input type="datetime-local" id="timeVal" required />
+            <div class="field">
+              <label id="s1Act">النشاط البدني (Exercise)</label>
+              <input type="text" id="rAct" required placeholder="مثال: مشي 20 دقيقة" />
             </div>
+            <div class="field">
+              <label id="s1Med">الدواء / الجرعة المسجلة (Medicine Note)</label>
+              <input type="text" id="rMed" required placeholder="مثال: قرص صباحي بعد الأكل" />
+            </div>
+            <div class="field">
+              <label id="s1Time">التاريخ والوقت</label>
+              <input type="datetime-local" id="rTime" required />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;" id="s1Btn">حفظ القراءة وتحديث التحليل</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 id="s1SummaryTitle" style="margin-bottom:12px;">ملخص حالتك اليوم (Sample Data)</h2>
+          <div class="grid-3">
+            <div class="kpi"><div class="num" id="pAvg">--</div><div class="lbl" id="pAvgLbl">متوسط السكر</div></div>
+            <div class="kpi"><div class="num" id="pLast">--</div><div class="lbl" id="pLastLbl">آخر قراءة</div></div>
+            <div class="kpi"><div class="num" id="pAlerts">0</div><div class="lbl" id="pAlertsLbl">قراءات مرتفعة</div></div>
           </div>
-          <button type="submit" class="btn-primary" id="t-add-btn">إضافة القراءة للسجل</button>
-        </form>
-      </section>
-
-      <!-- Screen 3: AI Pattern Summary -->
-      <section class="card">
-        <h2>
-          <span id="t-ai-title">تحليل الذكاء الاصطناعي للأنماط (AI)</span>
-          <button class="btn-ai" onclick="runAISummary()" id="t-ai-btn">تحديث الملخص</button>
-        </h2>
-        <div class="ai-box" id="aiOutput"></div>
-      </section>
-    </div>
-
-    <!-- Web Dashboard & Trend Chart -->
-    <section class="card">
-      <h2 id="t-dash-title">لوحة المتابعة والمؤشرات (Web Dashboard — Sample Data)</h2>
-      <div class="kpis">
-        <div class="kpi">
-          <div class="val" id="kpiAvg">--</div>
-          <div class="lbl" id="t-kpi-avg">متوسط القراءات (mg/dL)</div>
-        </div>
-        <div class="kpi">
-          <div class="val" id="kpiCount">0</div>
-          <div class="lbl" id="t-kpi-count">عدد القراءات المسجلة</div>
-        </div>
-        <div class="kpi">
-          <div class="val" id="kpiHigh">0</div>
-          <div class="lbl" id="t-kpi-high">قراءات مرتفعة (&gt;180)</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;" id="chartLabel">مخطط القراءات الأخيرة (mg/dL):</p>
+          <div class="chart-box" id="patientChart"></div>
         </div>
       </div>
-      <div class="bars" id="chartBars"></div>
-    </section>
 
-    <!-- Daily Log Table -->
-    <section class="card">
-      <h2 id="t-hist-title">سجل القراءات والوجبات (Sample Log)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th id="th-time">الوقت</th>
-              <th id="th-ctx">التوقيت</th>
-              <th id="th-val">القيمة</th>
-              <th id="th-habit">الوجبة / الحركة / الدواء</th>
-              <th id="th-status">الحالة</th>
-            </tr>
-          </thead>
-          <tbody id="logBody"></tbody>
-        </table>
+      <!-- Screen 2: Daily Log -->
+      <div id="screen-history" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 id="s2Title">السجل اليومي للقراءات والوجبات والأدوية</h2>
+          <button class="btn-soft" onclick="resetSampleData()" id="btnResetSample">إعادة ضبط البيانات التجريبية</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th id="th1">الوقت</th>
+                <th id="th2">التوقيت</th>
+                <th id="th3">القراءة</th>
+                <th id="th4">الوجبة</th>
+                <th id="th5">النشاط</th>
+                <th id="th6">الدواء</th>
+                <th id="th7">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="patientTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Screen 3: Reminders -->
+      <div id="screen-reminders" class="grid-2 hidden">
+        <div class="card">
+          <h2 id="s3Title" style="margin-bottom:12px;">إضافة تذكير قياس أو دواء</h2>
+          <form onsubmit="addReminder(event)">
+            <div class="field">
+              <label id="s3TaskLbl">عنوان التذكير</label>
+              <input type="text" id="remText" required placeholder="قياس السكر بعد العشاء بساعتين" />
+            </div>
+            <div class="field">
+              <label id="s3TimeLbl">الساعة</label>
+              <input type="time" id="remTime" required value="21:30" />
+            </div>
+            <button type="submit" class="btn-primary" id="s3Btn">إضافة التذكير</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2 id="s3ListTitle" style="margin-bottom:12px;">التذكيرات النشطة</h2>
+          <div id="remindersList"></div>
+        </div>
+      </div>
+
+      <!-- Screen 4: Interactive AI Assistant + Auto Pattern Summary -->
+      <div id="screen-ai" class="grid-2 hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 id="s4AutoTitle">تحليل الأنماط التلقائي (AI Pattern Summary)</h2>
+            <button class="btn-accent" onclick="generateAutoPatternSummary()" id="btnRunAutoAI">تحليل السجل الآن</button>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;" id="aiIoDesc">
+            المدخلات (Input): قراءات السكر + الوجبات + النشاط + الدواء | المخرجات (Output): ملخص الأنماط ونصائح عامة آمنة.
+          </p>
+          <div id="autoPatternBox" style="background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:14px;font-size:14px;line-height:1.65;"></div>
+        </div>
+
+        <div class="card">
+          <h2 id="s4ChatTitle" style="margin-bottom:10px;">المساعد الذكي التفاعلي (AI Chatbot)</h2>
+          <div class="quick-prompts">
+            <button type="button" class="btn-soft" onclick="askQuickPrompt('patterns')" id="qp1">لخص أنماط الأسبوع</button>
+            <button type="button" class="btn-soft" onclick="askQuickPrompt('dinner')" id="qp2">تحليل ما بعد العشاء</button>
+            <button type="button" class="btn-soft" onclick="askQuickPrompt('tips')" id="qp3">نصائح عامة آمنة</button>
+          </div>
+          <div class="chat-window" id="chatWindow"></div>
+          <form class="chat-input-row" onsubmit="sendChatMessage(event)">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك للمساعد الذكي هنا..." required />
+            <button type="submit" class="btn-accent" id="btnSendChat">إرسال</button>
+          </form>
+        </div>
       </div>
     </section>
 
-    <p class="footer-note" id="t-footer">
-      مشروع تدريبي جامعي (Sample Data فقط) — لا يمثل استشارة طبية أو تحديد جرعات دوائية.
-    </p>
+    <!-- ==================== 3. DOCTOR / WEB DASHBOARD PORTAL ==================== -->
+    <section id="doctorPortal" class="hidden">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 id="docTitle">لوحة تحكم الطبيب (Doctor Web Dashboard — Sample Data)</h2>
+            <p id="docSub" style="font-size:13px;color:var(--muted);">متابعة القراءات الأسبوعية، تقارير المرضى، وإرسال تنبيهات المتابعة.</p>
+          </div>
+          <button class="btn-soft" onclick="togglePortalMode()" id="btnBackPatient">معاينة واجهة المريض</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="kpi"><div class="num" id="docTotalPatients">3</div><div class="lbl" id="docKpi1">المرضى المتابعون (Sample)</div></div>
+          <div class="kpi"><div class="num" id="docAvgAll">--</div><div class="lbl" id="docKpi2">متوسط قراءات المريض النشط</div></div>
+          <div class="kpi"><div class="num" id="docHighAll">0</div><div class="lbl" id="docKpi3">تنبيهات الارتفاع (&gt;180)</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h2 id="docPatientsTitle" style="margin-bottom:12px;">قائمة المرضى (Sample Patients)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th id="dTh1">المريض</th>
+                <th id="dTh2">الهاتف</th>
+                <th id="dTh3">المتوسط</th>
+                <th id="dTh4">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="docPatientsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 id="docNoteTitle" style="margin-bottom:10px;">إرسال ملاحظة متابعة للمريض</h2>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;" id="docNoteHint">
+            تظهر الملاحظة مباشرة في شاشة المريض (بدون وصف جرعات دوائية آلية).
+          </p>
+          <form onsubmit="sendDoctorNote(event)">
+            <div class="field">
+              <label id="docNoteLbl">نص الملاحظة</label>
+              <textarea id="docNoteInput" rows="3" required placeholder="يرجى الاستمرار في تسجيل القراءات بعد العشاء ومراجعتنا في العيادة الأسبوع القادم."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="btnSendDocNote">إرسال التنبيه للمريض</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 id="docChartTitle" style="margin-bottom:12px;">التقرير الأسبوعي والرسوم البيانية للمريض النشط</h2>
+        <div class="chart-box" id="doctorChart" style="margin-bottom:16px;"></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th id="drTh1">التاريخ والوقت</th>
+                <th id="drTh2">التوقيت</th>
+                <th id="drTh3">القيمة</th>
+                <th id="drTh4">الوجبة</th>
+                <th id="drTh5">النشاط</th>
+                <th id="drTh6">الدواء</th>
+              </tr>
+            </thead>
+            <tbody id="doctorLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
+
+  <footer class="footer" id="footerText">
+    GlucoCare Academic Prototype — Sample Data Only | إعداد: مريم إبراهيم أحمد عبد الرحيم (ID: 250707) — لا يقدم استشارة طبية أو جرعات دوائية.
+  </footer>
 
   <script>
     let lang = 'ar';
-    const sampleData = [
-      { time: '2026-12-05T08:00', ctx: 'Fasting', val: 104, habit: 'فطار خفيف + دواء صباحي' },
-      { time: '2026-12-05T21:30', ctx: 'After Dinner', val: 192, habit: 'عشاء غني بالكربوهيدرات' },
-      { time: '2026-12-06T08:15', ctx: 'Fasting', val: 110, habit: 'صائم + ماء' },
-      { time: '2026-12-06T21:45', ctx: 'After Dinner', val: 186, habit: 'عشاء متأخر بدون مشي' },
-      { time: '2026-12-07T15:00', ctx: 'After Lunch', val: 142, habit: 'غداء متوازن + مشي 25 دقيقة' },
-      { time: '2026-12-08T21:20', ctx: 'After Dinner', val: 189, habit: 'عشاء ثقيل' },
-      { time: '2026-12-09T08:10', ctx: 'Fasting', val: 99, habit: 'صائم + متابعة منتظمة' }
+    let selectedRole = 'patient';
+    let currentUser = JSON.parse(localStorage.getItem('gc_user') || 'null');
+
+    const defaultSamples = [
+      { time: '2026-12-05T08:05', ctx: 'Fasting', val: 102, meal: 'فطار خفيف + بيضة مسلوقة', act: 'مشي 15 دقيقة', med: 'قرص صباحي' },
+      { time: '2026-12-05T21:30', ctx: 'After Dinner', val: 194, meal: 'عشاء مكرونة وعصير', act: 'بدون نشاط', med: 'قرص مسائي' },
+      { time: '2026-12-06T08:10', ctx: 'Fasting', val: 108, meal: 'زبادي + شوفان', act: 'مشي 20 دقيقة', med: 'قرص صباحي' },
+      { time: '2026-12-06T21:45', ctx: 'After Dinner', val: 188, meal: 'عشاء متأخر', act: 'بدون نشاط', med: 'قرص مسائي' },
+      { time: '2026-12-07T15:15', ctx: 'After Lunch', val: 138, meal: 'سمك مشوي + سلطة', act: 'مشي 30 دقيقة', med: 'لا يوجد' },
+      { time: '2026-12-08T21:20', ctx: 'After Dinner', val: 185, meal: 'وجبة عشاء دسمة', act: 'مشي 10 دقائق', med: 'قرص مسائي' },
+      { time: '2026-12-09T08:00', ctx: 'Fasting', val: 98, meal: 'فطار متوازن', act: 'مشي 20 دقيقة', med: 'قرص صباحي' }
     ];
 
-    let records = JSON.parse(localStorage.getItem('glucocare_records') || 'null') || sampleData;
+    let records = JSON.parse(localStorage.getItem('gc_records') || 'null') || [...defaultSamples];
+    let reminders = JSON.parse(localStorage.getItem('gc_reminders') || 'null') || [
+      { id: 1, text: 'قياس السكر صائم صباحاً', time: '08:00' },
+      { id: 2, text: 'قياس السكر بعد العشاء بساعتين', time: '21:30' }
+    ];
 
     const i18n = {
       ar: {
         dir: 'rtl',
-        title: 'GlucoCare — جلوكوكير',
-        sub: 'متابعة السكر الذكية — بيانات تجريبية (Sample Data)',
-        sample: 'Sample Demo Data',
         langBtn: 'English',
-        logTitle: 'تسجيل قراءة وعادات اليوم',
-        lGlucose: 'قراءة السكر (mg/dL)',
-        lContext: 'التوقيت / الحالة',
-        lMeal: 'الوجبة / الحركة / الدواء',
-        lTime: 'التاريخ والوقت',
-        addBtn: 'إضافة القراءة للسجل',
-        aiTitle: 'تحليل الذكاء الاصطناعي للأنماط (AI)',
-        aiBtn: 'تحديث الملخص',
-        dashTitle: 'لوحة المتابعة والمؤشرات (Web Dashboard — Sample Data)',
-        kpiAvg: 'متوسط القراءات (mg/dL)',
-        kpiCount: 'عدد القراءات المسجلة',
-        kpiHigh: 'قراءات مرتفعة (>180)',
-        histTitle: 'سجل القراءات والوجبات (Sample Log)',
-        thTime: 'الوقت', thCtx: 'التوقيت', thVal: 'القيمة', thHabit: 'الوجبة / الحركة / الدواء', thStatus: 'الحالة',
-        footer: 'مشروع تدريبي جامعي (Sample Data فقط) — لا يمثل استشارة طبية أو تحديد جرعات دوائية.',
+        hdrTitle: 'GlucoCare — جلوكوكير',
+        hdrSub: 'نظام متابعة السكر الذكي | Sample Data Prototype',
+        guest: 'غير مسجل',
+        logout: 'خروج',
+        toDoc: 'تبديل للوحة الطبيب',
+        toPat: 'تبديل لواجهة المريض',
+        authHeading: 'تسجيل الدخول أو إنشاء حساب',
+        authDesc: 'اختر نوع الحساب وأدخل البيانات (بيانات تجريبية Sample Data).',
+        rolePat: 'حساب مريض (Mobile App)',
+        roleDoc: 'حساب طبيب (Web Dashboard)',
+        lblName: 'الاسم بالكامل',
+        lblEmail: 'البريد الإلكتروني (Email)',
+        lblPhone: 'رقم الهاتف (Phone Number)',
+        lblPass: 'كلمة المرور (Password)',
+        btnAuth: 'دخول للتطبيق',
+        demoHint: 'أو ادخل مباشرة بحساب تجريبي جاهز للعرض:',
+        btnDemoPat: 'دخول سريع كمريض (Sample)',
+        btnDemoDoc: 'دخول سريع كطبيب (Sample)',
+        tabLog: '1. تسجيل القراءة',
+        tabHist: '2. السجل اليومي',
+        tabRem: '3. التذكيرات',
+        tabAi: '4. مساعد AI الذكي',
+        s1Title: 'تسجيل قراءة سكر وعادات اليوم',
+        s1Gluc: 'قراءة السكر (mg/dL)',
+        s1Ctx: 'توقيت القياس',
+        s1Meal: 'الوجبة (Meals)',
+        s1Act: 'النشاط البدني (Exercise)',
+        s1Med: 'الدواء / الجرعة المسجلة (Medicine Note)',
+        s1Time: 'التاريخ والوقت',
+        s1Btn: 'حفظ القراءة وتحديث التحليل',
+        s1Sum: 'ملخص حالتك اليوم (Sample Data)',
+        pAvgLbl: 'متوسط السكر',
+        pLastLbl: 'آخر قراءة',
+        pAlertsLbl: 'قراءات مرتفعة',
+        chartLbl: 'مخطط القراءات الأخيرة (mg/dL):',
+        s2Title: 'السجل اليومي للقراءات والوجبات والأدوية',
+        btnReset: 'إعادة ضبط البيانات التجريبية',
+        th1: 'الوقت', th2: 'التوقيت', th3: 'القراءة', th4: 'الوجبة', th5: 'النشاط', th6: 'الدواء', th7: 'الحالة',
+        s3Title: 'إضافة تذكير قياس أو دواء',
+        s3Task: 'عنوان التذكير',
+        s3Time: 'الساعة',
+        s3Btn: 'إضافة التذكير',
+        s3List: 'التذكيرات النشطة',
+        s4Auto: 'تحليل الأنماط التلقائي (AI Pattern Summary)',
+        btnAutoAI: 'تحليل السجل الآن',
+        aiIo: 'المدخلات (Input): قراءات السكر + الوجبات + النشاط + الدواء | المخرجات (Output): ملخص الأنماط ونصائح عامة آمنة.',
+        s4Chat: 'المساعد الذكي التفاعلي (AI Chatbot)',
+        qp1: 'لخص أنماط الأسبوع',
+        qp2: 'تحليل ما بعد العشاء',
+        qp3: 'نصائح عامة آمنة',
+        btnSend: 'إرسال',
+        docTitle: 'لوحة تحكم الطبيب (Doctor Web Dashboard — Sample Data)',
+        docSub: 'متابعة القراءات الأسبوعية، تقارير المرضى، وإرسال تنبيهات المتابعة.',
+        btnBackPat: 'معاينة واجهة المريض',
+        docKpi1: 'المرضى المتابعون (Sample)',
+        docKpi2: 'متوسط قراءات المريض النشط',
+        docKpi3: 'تنبيهات الارتفاع (>180)',
+        docPatTitle: 'قائمة المرضى (Sample Patients)',
+        dTh1: 'المريض', dTh2: 'الهاتف', dTh3: 'المتوسط', dTh4: 'الحالة',
+        docNoteTitle: 'إرسال ملاحظة متابعة للمريض',
+        docNoteHint: 'تظهر الملاحظة مباشرة في شاشة المريض (بدون وصف جرعات دوائية آلية).',
+        docNoteLbl: 'نص الملاحظة',
+        btnSendDoc: 'إرسال التنبيه للمريض',
+        docChartTitle: 'التقرير الأسبوعي والرسوم البيانية للمريض النشط',
+        drTh1: 'التاريخ والوقت', drTh2: 'التوقيت', drTh3: 'القيمة', drTh4: 'الوجبة', drTh5: 'النشاط', drTh6: 'الدواء',
         ok: 'مستقر', warn: 'متوسط', high: 'مرتفع',
-        aiPrefix: 'المدخلات: سجل القراءات والوجبات/الحركة التجريبية. المخرجات (ملخص الأنماط):',
-        dinnerNote: (n) => `لوحظ ارتفاع القراءات بعد العشاء في ${n} قراءات ضمن البيانات التجريبية.`,
-        avgNote: (avg) => `المتوسط العام للبيانات المسجلة هو ${avg} mg/dL.`,
-        safeTip: 'نصيحة عامة: استمر في تسجيل أوقات الوجبات والنشاط البدني، وراجع الطبيب المختص لأي قرار علاجي أو تعديل دوائي.'
+        footer: 'GlucoCare Academic Prototype — Sample Data Only | إعداد: مريم إبراهيم أحمد عبد الرحيم (ID: 250707) — لا يقدم استشارة طبية أو جرعات دوائية.'
       },
       en: {
         dir: 'ltr',
-        title: 'GlucoCare — Smart Diabetes Tracker',
-        sub: 'Smart Diabetes Log & Dashboard — Sample Data Only',
-        sample: 'Sample Demo Data',
         langBtn: 'العربية',
-        logTitle: 'Log Glucose & Daily Habits',
-        lGlucose: 'Glucose Reading (mg/dL)',
-        lContext: 'Timing / Context',
-        lMeal: 'Meal / Activity / Med Note',
-        lTime: 'Date & Time',
-        addBtn: 'Save Reading',
-        aiTitle: 'AI Pattern Summary',
-        aiBtn: 'Refresh Summary',
-        dashTitle: 'Web Dashboard & Trends (Sample Data)',
-        kpiAvg: 'Average Glucose (mg/dL)',
-        kpiCount: 'Total Logged Readings',
-        kpiHigh: 'High Readings (>180)',
-        histTitle: 'Glucose & Habit Log (Sample Log)',
-        thTime: 'Time', thCtx: 'Context', thVal: 'Value', thHabit: 'Meal / Activity / Med', thStatus: 'Status',
-        footer: 'Academic prototype using Sample Data only — not medical advice or dosing guidance.',
+        hdrTitle: 'GlucoCare — Smart Diabetes System',
+        hdrSub: 'Smart Diabetes Tracker | Sample Data Prototype',
+        guest: 'Not Signed In',
+        logout: 'Logout',
+        toDoc: 'Switch to Doctor Dashboard',
+        toPat: 'Switch to Patient App',
+        authHeading: 'Sign In or Create Account',
+        authDesc: 'Choose account role and enter details (Sample Data Demo).',
+        rolePat: 'Patient Account (Mobile App)',
+        roleDoc: 'Doctor Account (Web Dashboard)',
+        lblName: 'Full Name',
+        lblEmail: 'Email Address',
+        lblPhone: 'Phone Number',
+        lblPass: 'Password',
+        btnAuth: 'Enter Application',
+        demoHint: 'Or sign in instantly with a ready demo account:',
+        btnDemoPat: 'Quick Demo: Patient',
+        btnDemoDoc: 'Quick Demo: Doctor',
+        tabLog: '1. Log Reading',
+        tabHist: '2. Daily Log',
+        tabRem: '3. Reminders',
+        tabAi: '4. AI Assistant',
+        s1Title: 'Log Glucose & Daily Habits',
+        s1Gluc: 'Glucose Reading (mg/dL)',
+        s1Ctx: 'Measurement Timing',
+        s1Meal: 'Meal Details',
+        s1Act: 'Physical Activity / Exercise',
+        s1Med: 'Medicine Note',
+        s1Time: 'Date & Time',
+        s1Btn: 'Save Reading & Update AI',
+        s1Sum: 'Today Overview (Sample Data)',
+        pAvgLbl: 'Average Glucose',
+        pLastLbl: 'Latest Reading',
+        pAlertsLbl: 'High Readings',
+        chartLbl: 'Recent Readings Chart (mg/dL):',
+        s2Title: 'Daily Log: Readings, Meals & Medications',
+        btnReset: 'Reset Sample Data',
+        th1: 'Time', th2: 'Timing', th3: 'Reading', th4: 'Meal', th5: 'Activity', th6: 'Medicine', th7: 'Status',
+        s3Title: 'Add Glucose or Medicine Reminder',
+        s3Task: 'Reminder Title',
+        s3Time: 'Time',
+        s3Btn: 'Add Reminder',
+        s3List: 'Active Reminders',
+        s4Auto: 'AI Automatic Pattern Summary',
+        btnAutoAI: 'Analyze Log Now',
+        aiIo: 'Input: Saved glucose, meals, exercise, and medicine notes | Output: Pattern summary & general safe tips.',
+        s4Chat: 'Interactive AI Chatbot',
+        qp1: 'Summarize weekly patterns',
+        qp2: 'Analyze after-dinner readings',
+        qp3: 'General safe tips',
+        btnSend: 'Send',
+        docTitle: 'Doctor Web Dashboard (Sample Data)',
+        docSub: 'Review weekly trends, patient logs, and send follow-up notes.',
+        btnBackPat: 'Preview Patient App',
+        docKpi1: 'Monitored Patients (Sample)',
+        docKpi2: 'Active Patient Average',
+        docKpi3: 'High Alerts (>180)',
+        docPatTitle: 'Patients List (Sample Data)',
+        dTh1: 'Patient', dTh2: 'Phone', dTh3: 'Average', dTh4: 'Status',
+        docNoteTitle: 'Send Follow-Up Note to Patient',
+        docNoteHint: 'Displayed directly on the patient screen (no automated dosing prescriptions).',
+        docNoteLbl: 'Message',
+        btnSendDoc: 'Send Note to Patient',
+        docChartTitle: 'Weekly Chart & Detailed Report for Active Patient',
+        drTh1: 'Date & Time', drTh2: 'Timing', drTh3: 'Value', drTh4: 'Meal', drTh5: 'Activity', drTh6: 'Medicine',
         ok: 'Normal', warn: 'Moderate', high: 'High',
-        aiPrefix: 'Input: Logged sample readings, meals, and activity. Output (Pattern Summary):',
-        dinnerNote: (n) => `Higher readings appeared after dinner in ${n} logged sample entries.`,
-        avgNote: (avg) => `Overall average across logged sample entries is ${avg} mg/dL.`,
-        safeTip: 'General tip: Keep logging meals and movement consistently, and consult a healthcare professional for medical or medication decisions.'
+        footer: 'GlucoCare Academic Prototype — Sample Data Only | By: Mariam Ibrahim Ahmed Abdelrahim (ID: 250707) — Not medical advice.'
       }
     };
 
-    function toggleLang() {
-      lang = lang === 'ar' ? 'en' : 'ar';
-      const d = i18n[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = d.dir;
-      document.getElementById('t-title').textContent = d.title;
-      document.getElementById('t-sub').textContent = d.sub;
-      document.getElementById('t-sample').textContent = d.sample;
-      document.getElementById('langBtn').textContent = d.langBtn;
-      document.getElementById('t-log-title').textContent = d.logTitle;
-      document.getElementById('l-glucose').textContent = d.lGlucose;
-      document.getElementById('l-context').textContent = d.lContext;
-      document.getElementById('l-meal').textContent = d.lMeal;
-      document.getElementById('l-time').textContent = d.lTime;
-      document.getElementById('t-add-btn').textContent = d.addBtn;
-      document.getElementById('t-ai-title').textContent = d.aiTitle;
-      document.getElementById('t-ai-btn').textContent = d.aiBtn;
-      document.getElementById('t-dash-title').textContent = d.dashTitle;
-      document.getElementById('t-kpi-avg').textContent = d.kpiAvg;
-      document.getElementById('t-kpi-count').textContent = d.kpiCount;
-      document.getElementById('t-kpi-high').textContent = d.kpiHigh;
-      document.getElementById('t-hist-title').textContent = d.histTitle;
-      document.getElementById('th-time').textContent = d.thTime;
-      document.getElementById('th-ctx').textContent = d.thCtx;
-      document.getElementById('th-val').textContent = d.thVal;
-      document.getElementById('th-habit').textContent = d.thHabit;
-      document.getElementById('th-status').textContent = d.thStatus;
-      document.getElementById('t-footer').textContent = d.footer;
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('rolePatientBtn').classList.toggle('active', role === 'patient');
+      document.getElementById('roleDoctorBtn').classList.toggle('active', role === 'doctor');
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      currentUser = {
+        role: selectedRole,
+        name: document.getElementById('inpName').value.trim(),
+        email: document.getElementById('inpEmail').value.trim(),
+        phone: document.getElementById('inpPhone').value.trim()
+      };
+      localStorage.setItem('gc_user', JSON.stringify(currentUser));
+      enterApp();
+    }
+
+    function quickDemo(role) {
+      currentUser = role === 'patient'
+        ? { role: 'patient', name: 'مريم إبراهيم (Sample)', email: 'mariam.patient@demo.edu', phone: '01000002507' }
+        : { role: 'doctor', name: 'د. أحمد سامي (Sample)', email: 'dr.ahmed@glucocare.edu', phone: '01100009988' };
+      localStorage.setItem('gc_user', JSON.stringify(currentUser));
+      enterApp();
+    }
+
+    function logout() {
+      localStorage.removeItem('gc_user');
+      currentUser = null;
+      document.getElementById('authSection').classList.remove('hidden');
+      document.getElementById('patientPortal').classList.add('hidden');
+      document.getElementById('doctorPortal').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('switchPortalBtn').classList.add('hidden');
+      updateHeaderTexts();
+    }
+
+    function togglePortalMode() {
+      if (!currentUser) return;
+      currentUser.role = currentUser.role === 'patient' ? 'doctor' : 'patient';
+      localStorage.setItem('gc_user', JSON.stringify(currentUser));
+      enterApp();
+    }
+
+    function enterApp() {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+      document.getElementById('switchPortalBtn').classList.remove('hidden');
+
+      if (currentUser.role === 'patient') {
+        document.getElementById('patientPortal').classList.remove('hidden');
+        document.getElementById('doctorPortal').classList.add('hidden');
+      } else {
+        document.getElementById('doctorPortal').classList.remove('hidden');
+        document.getElementById('patientPortal').classList.add('hidden');
+      }
+      updateHeaderTexts();
       renderAll();
     }
 
-    function statusInfo(val) {
+    function showPatientScreen(name) {
+      ['log', 'history', 'reminders', 'ai'].forEach(s => {
+        document.getElementById('screen-' + s).classList.toggle('hidden', s !== name);
+        document.getElementById('tab-' + s).classList.toggle('active', s === name);
+      });
+    }
+
+    function getStatus(val) {
       const d = i18n[lang];
       if (val > 180) return { cls: 'high', label: d.high, color: '#dc2626' };
       if (val >= 140) return { cls: 'warn', label: d.warn, color: '#d97706' };
@@ -307,90 +714,384 @@
 
     function addReading(e) {
       e.preventDefault();
-      const val = Number(document.getElementById('glucoseVal').value);
-      const ctx = document.getElementById('contextVal').value;
-      const habit = document.getElementById('mealVal').value.trim();
-      const time = document.getElementById('timeVal').value;
-      if (!val || !habit || !time) return;
-      records.unshift({ time, ctx, val, habit });
-      localStorage.setItem('glucocare_records', JSON.stringify(records));
+      const entry = {
+        time: document.getElementById('rTime').value,
+        ctx: document.getElementById('rCtx').value,
+        val: Number(document.getElementById('rVal').value),
+        meal: document.getElementById('rMeal').value.trim(),
+        act: document.getElementById('rAct').value.trim(),
+        med: document.getElementById('rMed').value.trim()
+      };
+      records.unshift(entry);
+      localStorage.setItem('gc_records', JSON.stringify(records));
       e.target.reset();
-      setDefaultTime();
+      setDefaultDateTime();
       renderAll();
     }
 
-    function runAISummary() {
-      const d = i18n[lang];
-      const box = document.getElementById('aiOutput');
-      if (!records.length) {
-        box.innerHTML = `<p>No sample readings yet.</p>`;
-        return;
+    function resetSampleData() {
+      records = [...defaultSamples];
+      localStorage.setItem('gc_records', JSON.stringify(records));
+      renderAll();
+    }
+
+    function addReminder(e) {
+      e.preventDefault();
+      const text = document.getElementById('remText').value.trim();
+      const time = document.getElementById('remTime').value;
+      if (!text || !time) return;
+      reminders.push({ id: Date.now(), text, time });
+      localStorage.setItem('gc_reminders', JSON.stringify(reminders));
+      e.target.reset();
+      renderReminders();
+    }
+
+    function deleteReminder(id) {
+      reminders = reminders.filter(r => r.id !== id);
+      localStorage.setItem('gc_reminders', JSON.stringify(reminders));
+      renderReminders();
+    }
+
+    function renderReminders() {
+      const box = document.getElementById('remindersList');
+      box.innerHTML = '';
+      reminders.forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'rem-item';
+        div.innerHTML = `
+          <div><strong>${r.text}</strong><div style="font-size:12px;color:var(--muted);">⏰ ${r.time}</div></div>
+          <button class="btn-danger-soft" onclick="deleteReminder(${r.id})">✕</button>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    function buildAIInsights() {
+      const avg = records.length ? Math.round(records.reduce((s, r) => s + r.val, 0) / records.length) : 0;
+      const dinnerHighs = records.filter(r => r.ctx === 'After Dinner' && r.val > 180);
+      const fastingList = records.filter(r => r.ctx === 'Fasting');
+      const fastingAvg = fastingList.length ? Math.round(fastingList.reduce((s, r) => s + r.val, 0) / fastingList.length) : avg;
+
+      if (lang === 'ar') {
+        return {
+          summary: `
+            <p><strong>1. ملخص الأنماط (Pattern Summary):</strong></p>
+            <p>• متوسط السكر العام في السجل التجريبي هو <strong>${avg} mg/dL</strong>، ومتوسط قراءات الصائم هو <strong>${fastingAvg} mg/dL</strong>.</p>
+            <p>• لوحظ ارتفاع في القراءات بعد العشاء في <strong>${dinnerHighs.length} أيام</strong> ضمن البيانات المسجلة (خاصة مع الوجبات الغنية بالكربوهيدرات أو قلة الحركة مساءً).</p>
+            <p style="margin-top:8px;"><strong>2. نصائح عامة وآمنة (Safe Tips):</strong></p>
+            <p>• الاستمرار في تسجيل الوجبة والنشاط البدني مع كل قياس يساعد على اكتشاف تأثير توقيت الأكل.</p>
+            <p>• المشي الخفيف بعد الوجبات (15–20 دقيقة) قد يساعد في تحسين استقرار القراءات، مع ضرورة مراجعة الطبيب لأي تعديل في العلاج.</p>
+          `,
+          dinnerReply: `بناءً على بياناتك التجريبية، ظهرت ${dinnerHighs.length} قراءات مرتفعة (>180 mg/dL) بعد العشاء. غالباً ترتبط بتأخير العشاء أو قلة النشاط بعده. يُنصح بتسجيل مكونات العشاء ومراجعة الطبيب المختص.`,
+          tipsReply: `نصائح عامة آمنة: 1) انتظم في مواعيد القياس صائم وبعد الوجبات بساعتين. 2) اشرب كمية كافية من الماء. 3) لا تقم بتغيير جرعات الدواء إلا بعد استشارة الطبيب.`
+        };
+      } else {
+        return {
+          summary: `
+            <p><strong>1. Pattern Summary:</strong></p>
+            <p>• Overall average across your sample log is <strong>${avg} mg/dL</strong>, and your fasting average is <strong>${fastingAvg} mg/dL</strong>.</p>
+            <p>• Higher readings were observed after dinner on <strong>${dinnerHighs.length} logged entries</strong>, especially with higher-carb dinners or low evening activity.</p>
+            <p style="margin-top:8px;"><strong>2. General Safe Tips:</strong></p>
+            <p>• Continue logging meals and activity alongside glucose values to track daily patterns.</p>
+            <p>• Light post-meal walking (15–20 mins) can support steadier trends. Always consult your physician for medication decisions.</p>
+          `,
+          dinnerReply: `In your sample log, ${dinnerHighs.length} readings after dinner exceeded 180 mg/dL, often paired with heavier evening meals or minimal activity. Keep tracking meal details and share them with your doctor.`,
+          tipsReply: `General safe tips: 1) Keep consistent fasting and 2-hour post-meal logs. 2) Stay hydrated. 3) Never adjust medication doses without consulting a healthcare professional.`
+        };
       }
-      const avg = Math.round(records.reduce((s, r) => s + r.val, 0) / records.length);
-      const afterDinnerHigh = records.filter(r => r.ctx === 'After Dinner' && r.val > 180).length;
-      box.innerHTML = `
-        <p><strong>${d.aiPrefix}</strong></p>
-        <p>• ${d.avgNote(avg)}</p>
-        <p>• ${d.dinnerNote(afterDinnerHigh)}</p>
-        <div class="disclaimer">${d.safeTip}</div>
-      `;
+    }
+
+    function generateAutoPatternSummary() {
+      document.getElementById('autoPatternBox').innerHTML = buildAIInsights().summary;
+    }
+
+    function initChat() {
+      const win = document.getElementById('chatWindow');
+      win.innerHTML = '';
+      appendMsg('ai', lang === 'ar'
+        ? 'أهلاً بك في مساعد GlucoCare الذكي! أستطيع تحليل قراءاتك المسجلة وتلخيص الأنماط وتقديم نصائح عامة آمنة (بدون وصف أدوية).'
+        : 'Welcome to GlucoCare AI Assistant! I can summarize your logged sample patterns and share general safe tips (no medication prescriptions).');
+    }
+
+    function appendMsg(sender, html) {
+      const win = document.getElementById('chatWindow');
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      div.innerHTML = html;
+      win.appendChild(div);
+      win.scrollTop = win.scrollHeight;
+    }
+
+    function askQuickPrompt(type) {
+      const ins = buildAIInsights();
+      if (type === 'patterns') {
+        appendMsg('user', lang === 'ar' ? 'لخص لي أنماط الأسبوع من السجل' : 'Summarize my weekly log patterns');
+        appendMsg('ai', ins.summary);
+      } else if (type === 'dinner') {
+        appendMsg('user', lang === 'ar' ? 'لماذا ترتفع قراءاتي بعد العشاء؟' : 'Why are my after-dinner readings higher?');
+        appendMsg('ai', ins.dinnerReply);
+      } else {
+        appendMsg('user', lang === 'ar' ? 'أعطني نصائح عامة آمنة' : 'Give me general safe tips');
+        appendMsg('ai', ins.tipsReply);
+      }
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      appendMsg('user', q);
+      inp.value = '';
+      const lower = q.toLowerCase();
+      const ins = buildAIInsights();
+      if (lower.includes('عشاء') || lower.includes('dinner')) {
+        appendMsg('ai', ins.dinnerReply);
+      } else if (lower.includes('نصيح') || lower.includes('tip') || lower.includes('دواء') || lower.includes('جرع')) {
+        appendMsg('ai', ins.tipsReply);
+      } else {
+        appendMsg('ai', ins.summary);
+      }
+    }
+
+    function sendDoctorNote(e) {
+      e.preventDefault();
+      const txt = document.getElementById('docNoteInput').value.trim();
+      if (!txt) return;
+      localStorage.setItem('gc_doc_note', txt);
+      document.getElementById('docNoteInput').value = '';
+      alert(lang === 'ar' ? 'تم إرسال ملاحظة الطبيب إلى شاشة المريض!' : 'Follow-up note sent to patient screen!');
+    }
+
+    function checkDoctorNote() {
+      const note = localStorage.getItem('gc_doc_note');
+      const banner = document.getElementById('doctorNoteBanner');
+      if (note) {
+        banner.classList.remove('hidden');
+        document.getElementById('doctorNoteText').textContent = (lang === 'ar' ? '🩺 ملاحظة الطبيب: ' : '🩺 Doctor Note: ') + note;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function dismissDoctorNote() {
+      localStorage.removeItem('gc_doc_note');
+      checkDoctorNote();
+    }
+
+    function renderBars(containerId) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      const slice = records.slice(0, 7).reverse();
+      slice.forEach(r => {
+        const st = getStatus(r.val);
+        const h = Math.min(100, Math.max(14, Math.round((r.val / 250) * 100)));
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.innerHTML = `
+          <span class="bar-val">${r.val}</span>
+          <div class="bar" style="height:${h}%;background:${st.color};"></div>
+          <span class="bar-date">${r.time.slice(5, 10)}</span>
+        `;
+        box.appendChild(col);
+      });
     }
 
     function renderAll() {
-      const d = i18n[lang];
       const avg = records.length ? Math.round(records.reduce((s, r) => s + r.val, 0) / records.length) : 0;
-      const highCount = records.filter(r => r.val > 180).length;
+      const highCnt = records.filter(r => r.val > 180).length;
+      const lastVal = records.length ? records[0].val : '--';
 
-      document.getElementById('kpiAvg').textContent = avg || '--';
-      document.getElementById('kpiCount').textContent = records.length;
-      document.getElementById('kpiHigh').textContent = highCount;
+      document.getElementById('pAvg').textContent = avg || '--';
+      document.getElementById('pLast').textContent = lastVal;
+      document.getElementById('pAlerts').textContent = highCnt;
 
-      const barsEl = document.getElementById('chartBars');
-      barsEl.innerHTML = '';
-      const slice = records.slice(0, 8).reverse();
-      slice.forEach(r => {
-        const st = statusInfo(r.val);
-        const pct = Math.min(100, Math.max(12, Math.round((r.val / 260) * 100)));
-        const wrap = document.createElement('div');
-        wrap.className = 'bar-wrap';
-        wrap.innerHTML = `
-          <span style="font-size:11px;font-weight:700;">${r.val}</span>
-          <div class="bar" style="height:${pct}%;background:${st.color};"></div>
-          <span class="bar-lbl">${r.time.replace('T', ' ').slice(5)}</span>
-        `;
-        barsEl.appendChild(wrap);
-      });
+      document.getElementById('docAvgAll').textContent = avg || '--';
+      document.getElementById('docHighAll').textContent = highCnt;
 
-      const tbody = document.getElementById('logBody');
-      tbody.innerHTML = '';
+      renderBars('patientChart');
+      renderBars('doctorChart');
+
+      const pBody = document.getElementById('patientTableBody');
+      const dLogs = document.getElementById('doctorLogsBody');
+      pBody.innerHTML = '';
+      dLogs.innerHTML = '';
+
       records.forEach(r => {
-        const st = statusInfo(r.val);
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${r.time.replace('T', ' ')}</td>
-          <td>${r.ctx}</td>
-          <td><strong>${r.val}</strong> mg/dL</td>
-          <td>${r.habit}</td>
-          <td><span class="pill ${st.cls}">${st.label}</span></td>
+        const st = getStatus(r.val);
+        pBody.innerHTML += `
+          <tr>
+            <td>${r.time.replace('T', ' ')}</td>
+            <td>${r.ctx}</td>
+            <td><strong>${r.val}</strong> mg/dL</td>
+            <td>${r.meal}</td>
+            <td>${r.act}</td>
+            <td>${r.med}</td>
+            <td><span class="pill ${st.cls}">${st.label}</span></td>
+          </tr>
         `;
-        tbody.appendChild(tr);
+        dLogs.innerHTML += `
+          <tr>
+            <td>${r.time.replace('T', ' ')}</td>
+            <td>${r.ctx}</td>
+            <td><strong>${r.val}</strong> mg/dL</td>
+            <td>${r.meal}</td>
+            <td>${r.act}</td>
+            <td>${r.med}</td>
+          </tr>
+        `;
       });
 
-      runAISummary();
+      const activeSt = getStatus(avg);
+      document.getElementById('docPatientsBody').innerHTML = `
+        <tr>
+          <td><strong>مريم إبراهيم (Active Sample)</strong></td>
+          <td>01000002507</td>
+          <td>${avg} mg/dL</td>
+          <td><span class="pill ${activeSt.cls}">${activeSt.label}</span></td>
+        </tr>
+        <tr>
+          <td>كريم محمود (Sample #2)</td>
+          <td>01099887766</td>
+          <td>118 mg/dL</td>
+          <td><span class="pill ok">${i18n[lang].ok}</span></td>
+        </tr>
+        <tr>
+          <td>سارة علي (Sample #3)</td>
+          <td>01122334455</td>
+          <td>162 mg/dL</td>
+          <td><span class="pill warn">${i18n[lang].warn}</span></td>
+        </tr>
+      `;
+
+      renderReminders();
+      generateAutoPatternSummary();
+      checkDoctorNote();
     }
 
-    function setDefaultTime() {
+    function updateHeaderTexts() {
+      const d = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langBtn').textContent = d.langBtn;
+      document.getElementById('hdrTitle').textContent = d.hdrTitle;
+      document.getElementById('hdrSub').textContent = d.hdrSub;
+      document.getElementById('logoutBtn').textContent = d.logout;
+
+      if (!currentUser) {
+        document.getElementById('userBadge').textContent = d.guest;
+      } else {
+        document.getElementById('userBadge').textContent = `${currentUser.name} (${currentUser.role.toUpperCase()})`;
+        document.getElementById('switchPortalBtn').textContent = currentUser.role === 'patient' ? d.toDoc : d.toPat;
+      }
+
+      document.getElementById('authHeading').textContent = d.authHeading;
+      document.getElementById('authDesc').textContent = d.authDesc;
+      document.getElementById('rolePatientBtn').textContent = d.rolePat;
+      document.getElementById('roleDoctorBtn').textContent = d.roleDoc;
+      document.getElementById('lblName').textContent = d.lblName;
+      document.getElementById('lblEmail').textContent = d.lblEmail;
+      document.getElementById('lblPhone').textContent = d.lblPhone;
+      document.getElementById('lblPass').textContent = d.lblPass;
+      document.getElementById('btnAuthSubmit').textContent = d.btnAuth;
+      document.getElementById('demoHint').textContent = d.demoHint;
+      document.getElementById('btnDemoPatient').textContent = d.btnDemoPat;
+      document.getElementById('btnDemoDoctor').textContent = d.btnDemoDoc;
+
+      document.getElementById('tab-log').textContent = d.tabLog;
+      document.getElementById('tab-history').textContent = d.tabHist;
+      document.getElementById('tab-reminders').textContent = d.tabRem;
+      document.getElementById('tab-ai').textContent = d.tabAi;
+
+      document.getElementById('s1Title').textContent = d.s1Title;
+      document.getElementById('s1Gluc').textContent = d.s1Gluc;
+      document.getElementById('s1Ctx').textContent = d.s1Ctx;
+      document.getElementById('s1Meal').textContent = d.s1Meal;
+      document.getElementById('s1Act').textContent = d.s1Act;
+      document.getElementById('s1Med').textContent = d.s1Med;
+      document.getElementById('s1Time').textContent = d.s1Time;
+      document.getElementById('s1Btn').textContent = d.s1Btn;
+      document.getElementById('s1SummaryTitle').textContent = d.s1Sum;
+      document.getElementById('pAvgLbl').textContent = d.pAvgLbl;
+      document.getElementById('pLastLbl').textContent = d.pLastLbl;
+      document.getElementById('pAlertsLbl').textContent = d.pAlertsLbl;
+      document.getElementById('chartLabel').textContent = d.chartLbl;
+
+      document.getElementById('s2Title').textContent = d.s2Title;
+      document.getElementById('btnResetSample').textContent = d.btnReset;
+      document.getElementById('th1').textContent = d.th1;
+      document.getElementById('th2').textContent = d.th2;
+      document.getElementById('th3').textContent = d.th3;
+      document.getElementById('th4').textContent = d.th4;
+      document.getElementById('th5').textContent = d.th5;
+      document.getElementById('th6').textContent = d.th6;
+      document.getElementById('th7').textContent = d.th7;
+
+      document.getElementById('s3Title').textContent = d.s3Title;
+      document.getElementById('s3TaskLbl').textContent = d.s3Task;
+      document.getElementById('s3TimeLbl').textContent = d.s3Time;
+      document.getElementById('s3Btn').textContent = d.s3Btn;
+      document.getElementById('s3ListTitle').textContent = d.s3List;
+
+      document.getElementById('s4AutoTitle').textContent = d.s4Auto;
+      document.getElementById('btnRunAutoAI').textContent = d.btnAutoAI;
+      document.getElementById('aiIoDesc').textContent = d.aiIo;
+      document.getElementById('s4ChatTitle').textContent = d.s4Chat;
+      document.getElementById('qp1').textContent = d.qp1;
+      document.getElementById('qp2').textContent = d.qp2;
+      document.getElementById('qp3').textContent = d.qp3;
+      document.getElementById('btnSendChat').textContent = d.btnSend;
+
+      document.getElementById('docTitle').textContent = d.docTitle;
+      document.getElementById('docSub').textContent = d.docSub;
+      document.getElementById('btnBackPatient').textContent = d.btnBackPat;
+      document.getElementById('docKpi1').textContent = d.docKpi1;
+      document.getElementById('docKpi2').textContent = d.docKpi2;
+      document.getElementById('docKpi3').textContent = d.docKpi3;
+      document.getElementById('docPatientsTitle').textContent = d.docPatTitle;
+      document.getElementById('dTh1').textContent = d.dTh1;
+      document.getElementById('dTh2').textContent = d.dTh2;
+      document.getElementById('dTh3').textContent = d.dTh3;
+      document.getElementById('dTh4').textContent = d.dTh4;
+      document.getElementById('docNoteTitle').textContent = d.docNoteTitle;
+      document.getElementById('docNoteHint').textContent = d.docNoteHint;
+      document.getElementById('docNoteLbl').textContent = d.docNoteLbl;
+      document.getElementById('btnSendDocNote').textContent = d.btnSendDoc;
+      document.getElementById('docChartTitle').textContent = d.docChartTitle;
+      document.getElementById('drTh1').textContent = d.drTh1;
+      document.getElementById('drTh2').textContent = d.drTh2;
+      document.getElementById('drTh3').textContent = d.drTh3;
+      document.getElementById('drTh4').textContent = d.drTh4;
+      document.getElementById('drTh5').textContent = d.drTh5;
+      document.getElementById('drTh6').textContent = d.drTh6;
+      document.getElementById('footerText').textContent = d.footer;
+    }
+
+    function toggleLang() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      updateHeaderTexts();
+      initChat();
+      renderAll();
+    }
+
+    function setDefaultDateTime() {
       const now = new Date();
       now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-      document.getElementById('timeVal').value = now.toISOString().slice(0, 16);
+      document.getElementById('rTime').value = now.toISOString().slice(0, 16);
     }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
     }
 
-    setDefaultTime();
-    renderAll();
+    setDefaultDateTime();
+    updateHeaderTexts();
+    initChat();
+    if (currentUser) {
+      enterApp();
+    } else {
+      renderAll();
+    }
   </script>
 </body>
 </html>

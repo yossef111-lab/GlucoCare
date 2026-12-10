@@ -1,19 +1,17 @@
 # GlucoCare (جلوكوكير) — Smart Diabetes Management System
 
 Student: **مريم إبراهيم أحمد عبد الرحيم** (ID: **250707**) — Individual Project  
-Track: Health Informatics / IT — Borg El Arab Technological University
+Program: Health Informatics / Information Technology — Borg El Arab Technological University
 
-## Overview
-GlucoCare is an academic prototype for logging sample blood glucose readings alongside daily meals, activity, and medication notes, viewing a summary dashboard and trend chart, and generating a simple pattern summary with general safe tips (Sample Data only).
-
-## Files Included
-- `index.html`: User logging view, AI pattern summary module, and dashboard/log view with Arabic/English toggle and `localStorage` persistence.
-- `manifest.json` & `sw.js`: PWA metadata and offline asset caching.
-- `icon.svg`: Application icon.
-
-## How to Run Locally
-1. Put all files (`index.html`, `manifest.json`, `sw.js`, `icon.svg`, `README.md`) in one folder.
-2. Open `index.html` using VS Code **Live Server** or any local static server.
+## Features Included
+1. **Authentication Screen (Login / Register):** Supports Patient and Doctor roles with Email, Phone Number, and Password, plus one-click Demo logins.
+2. **Patient Mobile App View (4 Connected Screens):**
+   - **Log Screen:** Record blood glucose (`mg/dL`), timing, meals, exercise, and medication notes.
+   - **Daily Log Screen:** Full searchable/resettable history table with status badges.
+   - **Reminders Screen:** Create and manage glucose/medication reminders.
+   - **AI Assistant Screen:** Automatic AI Pattern Summary (reading logged readings, meals, exercise, and meds) + Interactive AI Chatbot with quick prompts.
+3. **Doctor Web Dashboard:** View patient list, weekly trend charts, detailed reports, and send follow-up notes directly to the patient's screen.
+4. **Bilingual UI (Arabic / English):** Instant language and RTL/LTR direction toggle.
 
 ## Disclaimer
-All readings and entries use **Sample Data** for educational demonstration only and do not provide medical advice or medication dosing guidance.
+All preloaded data is **Sample Data** for academic demonstration only and does not provide medical advice or medication dosing prescriptions.

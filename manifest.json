@@ -1,10 +1,10 @@
 {
-  "name": "GlucoCare — Smart Diabetes Tracker",
+  "name": "GlucoCare — Smart Diabetes Management System",
   "short_name": "GlucoCare",
-  "description": "Smart diabetes log, dashboard, and AI pattern summary demo (Sample Data).",
+  "description": "Full Patient Mobile App, Doctor Web Dashboard, and Interactive AI Assistant (Sample Data).",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "background_color": "#0b132b",
   "theme_color": "#0284c7",
   "orientation": "portrait-primary",
   "icons": [

@@ -6,6 +6,6 @@
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="28" fill="url(#gcGrad)"/>
-  <path d="M64 24 C42 50, 32 65, 32 80 C32 98, 46 110, 64 110 C82 110, 96 98, 96 80 C96 65, 86 50, 64 24 Z" fill="#ffffff" fill-opacity="0.95"/>
-  <path d="M44 82 H55 L61 68 L69 92 L75 78 H84" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 22 C41 49, 31 65, 31 80 C31 99, 45 111, 64 111 C83 111, 97 99, 97 80 C97 65, 87 49, 64 22 Z" fill="#ffffff" fill-opacity="0.96"/>
+  <path d="M43 82 H54 L60 66 L68 94 L75 78 H85" fill="none" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
